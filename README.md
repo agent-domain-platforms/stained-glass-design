@@ -4,6 +4,10 @@ Edit a two-piece rectangular stained-glass panel in millimetres. Scale the panel
 
 agent-domain-stained-glass 0.1.0a3 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
 
+## Existing-tool integration example
+
+[Native ezdxf entity and material-area readback](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/ezdxf-stained-glass/) provides runnable source, tested versions and explicit interoperability limits. [Example source](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/ezdxf-stained-glass) is maintained in the canonical repository separately from this unchanged release snapshot. This is a maintainer-authored integration, not an official upstream extension or endorsement.
+
 ## Supported inputs
 
 - Structured JSON with explicit mm units, two tiling rectangular pieces, one full-height vertical shared seam, and declared material IDs
