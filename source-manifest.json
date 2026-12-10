@@ -1,0 +1,141 @@
+{
+  "schema_version": "1",
+  "canonical_repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
+  "package": {
+    "tag": "v0.1.0-alpha.3",
+    "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+    "path": "packages/stained-glass"
+  },
+  "skill": {
+    "tag": "skills-v0.1.0",
+    "commit": "026b0847252082622b36f1b39b4092cc54f06636",
+    "path": "skills/stained-glass-panels"
+  },
+  "catalog": {
+    "tag": "v0.1.0-alpha.4",
+    "commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+    "path": "capabilities.json"
+  },
+  "generator": {
+    "path": "tools/build_domain_distributions.py",
+    "sha256": "03b014d4cb97ee124e90aca6e96d46d86cb53491260ff1636d6c6ddace73335f"
+  },
+  "files": {
+    ".gitattributes": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": ".gitattributes",
+      "sha256": "95d64002ebee1127333eaa4b682c49cb64aad1ede793faf25476fc4ec683a515"
+    },
+    ".gitignore": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": ".gitignore",
+      "sha256": "1fdeb0425839191c2c45a87053979718d505604bc9d51ea6b7536dad27b62804"
+    },
+    "LICENSE": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "README.md": {
+      "sha256": "17ca43236c553dfa182a73b6570b3a7b35a804cfc040b9bfef6eca0758a2af6a"
+    },
+    "capabilities.json": {
+      "sha256": "7024b2a032aaf91653b048462631be8a219bbf34438423f487de8064c62f4603"
+    },
+    "packages/stained-glass/LICENSE": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": "packages/stained-glass/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "packages/stained-glass/MANIFEST.in": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": "packages/stained-glass/MANIFEST.in",
+      "sha256": "5e4aa530ff60b076a0a7899dd8831af9e87e83e5d661bda6d50dc5e2aa6d8c86"
+    },
+    "packages/stained-glass/README.md": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": "packages/stained-glass/README.md",
+      "sha256": "f7b25c3c9b6765031a2a429e62c6e21d00b594a2dc267a6b722ef15dcc885e24"
+    },
+    "packages/stained-glass/THIRD_PARTY_NOTICES.md": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": "packages/stained-glass/THIRD_PARTY_NOTICES.md",
+      "sha256": "965ce0c90465f77d56e5f9b288e84040dd3688608eb9e1d8474850f99d7e59ef"
+    },
+    "packages/stained-glass/capability.json": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": "packages/stained-glass/capability.json",
+      "sha256": "3292fb98e957f3dd878b0799820da3d7bf58909f4d1d08b2481845586dc23364"
+    },
+    "packages/stained-glass/examples/material-recovery-task.md": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": "packages/stained-glass/examples/material-recovery-task.md",
+      "sha256": "3f6e907dd3c741884b7d460d5a6afac5b6e6e7d36a7995185331b9f2efcc1f48"
+    },
+    "packages/stained-glass/examples/two-rectangles.json": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": "packages/stained-glass/examples/two-rectangles.json",
+      "sha256": "d804130be186abd3b721ecf26425c9c67a308d6518e44ad7a47605f597a4f574"
+    },
+    "packages/stained-glass/pyproject.toml": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": "packages/stained-glass/pyproject.toml",
+      "sha256": "e110229b195ece8a5b49b3311abaeae897b99e56117b4c9c8241e2175b779d67"
+    },
+    "packages/stained-glass/release-notes.md": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": "packages/stained-glass/release-notes.md",
+      "sha256": "7d0aed0189820a69a38211c1e073f536b6f5555f545852033ca49d67ab1b83eb"
+    },
+    "packages/stained-glass/src/adp_stained_glass/__init__.py": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": "packages/stained-glass/src/adp_stained_glass/__init__.py",
+      "sha256": "c920c2617a269614ad3321b64d72a4b3b5ea95279ab37914da65c67c4da0d5fc"
+    },
+    "packages/stained-glass/src/adp_stained_glass/capability.json": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": "packages/stained-glass/src/adp_stained_glass/capability.json",
+      "sha256": "3292fb98e957f3dd878b0799820da3d7bf58909f4d1d08b2481845586dc23364"
+    },
+    "packages/stained-glass/src/adp_stained_glass/cli.py": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": "packages/stained-glass/src/adp_stained_glass/cli.py",
+      "sha256": "4b0b4bd64b640add31a8cf7116a629017abfa2412c87233ef6a01909bc28d1e8"
+    },
+    "packages/stained-glass/src/adp_stained_glass/contract.py": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": "packages/stained-glass/src/adp_stained_glass/contract.py",
+      "sha256": "c2894b58acbab4b740aab8ee847f66710afe03dc7df9869f0a666f422d4134d5"
+    },
+    "packages/stained-glass/src/adp_stained_glass/geometry_probe.py": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": "packages/stained-glass/src/adp_stained_glass/geometry_probe.py",
+      "sha256": "ff9b91d01361bbaafd3568ed8798780ece8e9a897113856a035445fd9a498514"
+    },
+    "packages/stained-glass/src/adp_stained_glass/io_probe.py": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": "packages/stained-glass/src/adp_stained_glass/io_probe.py",
+      "sha256": "e45efb88b2540012d7618eebd94026399e6ef5d648a4e34f0db813d0ab251c42"
+    },
+    "packages/stained-glass/src/adp_stained_glass/store.py": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": "packages/stained-glass/src/adp_stained_glass/store.py",
+      "sha256": "3e8b119ccca1aaa984e2994db52cbcc3283b0fd28447609fc17973aafed602df"
+    },
+    "packages/stained-glass/src/adp_stained_glass/verify_outputs.py": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": "packages/stained-glass/src/adp_stained_glass/verify_outputs.py",
+      "sha256": "e2ecc18936be5e0613320c03166cb53d02c3f413a36c1dcf9dd51127d68388ea"
+    },
+    "packages/stained-glass/tests/test_cli_integration.py": {
+      "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "source_path": "packages/stained-glass/tests/test_cli_integration.py",
+      "sha256": "ceb30899c73687506c4300a204803957907068bc636164c97a9ffb1a0453d655"
+    },
+    "skills/stained-glass-panels/SKILL.md": {
+      "source_commit": "026b0847252082622b36f1b39b4092cc54f06636",
+      "source_path": "skills/stained-glass-panels/SKILL.md",
+      "sha256": "816f9087123ec27b2b10254b18fb31daa9605d0a0ed5630b99e27ace49363d94"
+    }
+  }
+}

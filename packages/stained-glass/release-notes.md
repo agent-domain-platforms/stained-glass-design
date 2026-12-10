@@ -1,0 +1,141 @@
+# Stained glass platform 0.1.0a3
+
+## Alpha 3 installation
+
+Download the Python `0.1.0a3` wheel or source distribution from the [GitHub release v0.1.0-alpha.3](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3). Use the release's external `release-manifest.json` and `SHA256SUMS` assets to check the archive's filename, size, and SHA-256. With Python 3.11 or newer and an activated local environment, install from the download directory.
+
+```sh
+python -m pip install ./agent_domain_stained_glass-0.1.0a3-py3-none-any.whl
+adp-stained-glass --version
+adp-stained-glass capabilities
+```
+
+The source distribution is `agent_domain_stained_glass-0.1.0a3.tar.gz`. See the [package README](README.md#install-and-inspect-capabilities) for installation and usage.
+
+## Alpha 3 delivery and recovery
+
+- `status --operation-id ID` returns the immutable receipt and observes the current output separately. The delivery states are `ready`, `missing`, `unavailable`, and `hash_mismatch`. Revision freshness remains independent of file delivery. After copying or moving a store, use `.result.delivery.path` for the current location. The receipt keeps the original absolute path.
+- Status and inspection read the filesystem after releasing the database transaction. They check ordinary files and report symlinks and special files as `unavailable`. The lookup uses nonblocking and no-follow open flags where the OS provides them and verifies the type and identity of the opened file before reading.
+- After an interrupted delivery, remove the path obstruction and repeat the exact export request with the same operation ID. Replay writes the stored bytes and returns the original receipt. If the output filename is a symlink, replay replaces the link with a regular file while leaving the target untouched, even if the target already has the expected bytes. Recovery preserves the artifact ID and last committed revision.
+
+## Alpha 3 source preflight
+
+On 2026-12-10, [source preflight at `f02e1f1`](https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48456367237) passed the test and archive build jobs on Windows and Ubuntu. Each job reported 41 top-level tests across the project, including 20 for stained glass. The CI logs show an editable source install and `0.1.0a2` build metadata for this package. Public Alpha 3 archive installation is a separate verification condition.
+
+The [preceding preflight at `ab7ec1d`](https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48455508494) passed on Ubuntu. Its Windows SVG and DXF symlink cases stopped at a test assertion before retry because Windows returned an extended-length path for the link target. The test retained its symlink check and switched to same-file identity comparison before the successful rerun. The Windows and Ubuntu jobs exercise the subcases available on each OS.
+
+## Alpha 2 historical record (2026-12-10)
+
+### Changes
+
+- `reassign-material` gives one piece a material ID registered by the initial
+  model. Its input can be the current revision or a candidate based on that
+  revision. The new candidate records the immediate source, retains its geometry,
+  and can be validated and committed independently. Existing operation receipts
+  and version references remain usable.
+- Validation retains known materials with zero assigned area. The recovery example
+  keeps the requested seam at x=80 mm. It rejects the first candidate at
+  4,800 mm² of amber against a 4,200 mm² cap, reassigns the left piece, and validates
+  the new candidate with the original caps. The result is 0 mm² amber and 6,000 mm²
+  blue in one committed revision.
+- The independent SVG and DXF readers report material areas computed from their
+  parsed labels and contours. The public recovery task supplies goals and
+  constraints for a separate agent consumer to solve.
+
+### Initial verification and consumer check
+
+The source recovery workflow was executed on Windows with Python 3.12, Shapely
+2.1.2 and ezdxf 1.4.3. Both outputs independently yielded a blue area of 6,000 mm²
+and piece areas of 4,800 mm² and 1,200 mm². The prior revision remained current
+until the recovered candidate was committed. The reproducible integration suite
+also covers stale evidence, operation-ID replay/conflict, Alpha 1 store
+compatibility and detection of changed export material labels.
+
+All 15 integration tests passed with the wheel installed offline in an isolated
+Windows environment, without importing from the source tree.
+
+A store created by the local 0.1.0a1 wheel was reopened by 0.1.0a2. Three old
+receipts replayed unchanged, its pending candidate and validation committed,
+and a subsequent reassignment passed with the original material limits.
+
+The supplied-archive Alpha 2 consumer completed the material-recovery task and
+reported an SVG description referring to a nonexistent sidecar. The same
+consumer reran the task with the rebuilt wheel after the text correction.
+The [public Alpha 2 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.2)
+wheel later passed all 15 stained-glass tests in a separate public download and
+installation check.
+
+### Public Alpha 1 to Alpha 2 archive handoff
+
+On Windows x64 with Python 3.12, an anonymously downloaded Alpha 1 wheel
+and Alpha 2 source distribution matched their public SHA256SUMS. The wheel
+was installed first, then replaced by a non-editable installation built directly
+from the source distribution in the same environment. The local database
+was unchanged during installation. Alpha 2 replayed the old scale and validation
+receipts and committed the pending Alpha 1 candidate with its original evidence.
+
+A separate synthetic 120 × 80 mm panel was enlarged to 144 × 96 mm and scaled to
+108 × 72 mm. Moving the seam to x = 81 mm exceeded the amber cap at 5,832 mm²
+against 5,000 mm². Reassigning the left piece kept the seam and passed the same
+caps with 0 mm² amber and 7,776 mm² cobalt. Wrong material, stale base, changed
+operation payload, failed validation and mismatched validation each preserved
+the last committed revision. An independent reader checked millimeters, actual
+coordinates, piece and seam IDs, seam incidence, and material areas in both
+exports. It rejected one material-label tamper in each format.
+
+The published baseline saved the verified bytes and a success receipt before
+delivering the file. Blocking the output path reproduced a local I/O failure
+with a success receipt visible from status. Clearing the blockage and replaying
+the same operation restored the original bytes. Replaying either export also
+restored its on-disk file after the material label was altered.
+
+## Local follow-up checks before the Alpha 3 source preflight
+
+The follow-up changes expose file delivery separately from receipt and revision
+freshness. A post-save delivery failure reports the existing operation and
+artifact references. Local status snapshots distinguish a matching SHA-256, a
+missing or unavailable file, and a changed file. Three targeted tests passed
+with the local follow-up wheel installed outside the source tree. In a copy of
+the public handoff store, replay also restored a removed Alpha 1 export with the
+old receipt and preserved both the newer head and the artifact's stale status.
+The delivery regression now blocks both SVG and DXF, observes the missing
+files after clearing the blockage, and restores both with their original
+requests. The recovered files match the bytes recorded before delivery.
+Status leaves the files and stored state unchanged, and replay preserves
+the existing receipts, revisions, and artifact records.
+This exercise covers local filesystem failure and replay, with no power-loss
+or distributed-writer test.
+
+The delivery lookup now checks the file outside the database transaction. It
+rejects symlinks and non-regular targets, opens with nonblocking and no-follow
+flags where available, and verifies the opened file's type and identity before
+reading it. The previous reader's writer-lock conflict was reproduced on
+Windows. The installed follow-up wheel passed four targeted Windows tests
+covering a directory, replacement between check and open, lock release, and
+both SVG and DXF replays. The Windows environment skipped three POSIX FIFO
+subcases. These results describe the local follow-up wheel before hosted CI.
+
+Export retries now use the same readiness check as status. A symlink at the
+output filename is replaced with the stored regular file, even if its target
+contains matching bytes. The installed Windows candidate completed six
+targeted test methods with no failures and five platform-dependent subcases
+skipped. A separate simulated unavailable result exercised replacement for
+both SVG and DXF while preserving bytes and receipts. Windows link creation
+returned WinError 1314 during that local run. Its five skips covered two real
+symlink replay subcases and three POSIX FIFO subcases.
+
+```sh
+python -m unittest discover -s tests -v
+python -m build --no-isolation
+```
+
+The build command requires `build`, `setuptools>=77` and `wheel` in the selected
+environment. The runtime requires Python 3.11+, Shapely 2.1.2 and ezdxf 1.4.3.
+An offline install needs wheels for the runtime dependencies.
+
+## Scope
+
+The supported input remains two axis-aligned rectangles in mm with one full-height
+vertical seam. Material registration, curves, general artwork imports and
+physical fabrication checks remain unsupported. Agent discovery and selection
+performance have yet to be measured.

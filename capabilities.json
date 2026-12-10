@@ -1,0 +1,87 @@
+{
+  "schema_version": "1",
+  "name": "stained-glass-design",
+  "status": "experimental-alpha",
+  "description": "Edit a two-piece rectangular stained-glass panel in millimetres. Scale the panel, move its full-height vertical seam, reassign an existing material, and check coverage and material areas before exporting to SVG or DXF.",
+  "relative_paths_base": "repository-root",
+  "repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
+  "distribution": {
+    "tag": "v0.1.0-alpha.3",
+    "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3",
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS"
+  },
+  "platforms": [
+    {
+      "domain": "stained-glass",
+      "name": "agent-domain-stained-glass",
+      "version": "0.1.0a3",
+      "runtime": "python>=3.11",
+      "cli": "adp-stained-glass",
+      "capability": "packages/stained-glass/capability.json",
+      "intent": "Compose rectangular-panel scale, shared-seam and existing-material assignment edits, validate geometry and material areas, commit and export SVG/DXF.",
+      "readme": "packages/stained-glass/README.md",
+      "source": "packages/stained-glass",
+      "license": "Apache-2.0",
+      "introduction": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/1f7bba9144adb5e41258e6be2a3da390a6bb956a/docs/platforms/stained-glass.md",
+      "release_assets": [
+        {
+          "filename": "agent_domain_stained_glass-0.1.0a3-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_stained_glass-0.1.0a3-py3-none-any.whl",
+          "sha256": "0f40cf18b8ad4cbfb23ef98e793c1a9499dba61955502fc02609b74d37daaa73",
+          "size_bytes": 39537
+        },
+        {
+          "filename": "agent_domain_stained_glass-0.1.0a3.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_stained_glass-0.1.0a3.tar.gz",
+          "sha256": "f8e897af2cb7533dfbe6c70eaab3667c4a6537921d9547b49699ab721b2ca187",
+          "size_bytes": 58414
+        }
+      ],
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_stained_glass-0.1.0a3-py3-none-any.whl"
+      ],
+      "capability_argv": [
+        "adp-stained-glass",
+        "capabilities"
+      ],
+      "capability_response_pointer": "/result",
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.11"
+        }
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/stained-glass/capability.json",
+      "selection_hints": {
+        "task_phrases": [
+          "Move the vertical seam in a two-piece stained glass panel",
+          "Reassign existing glass material after an area-limit rejection",
+          "Scale a two-piece millimeter panel and export SVG or DXF",
+          "Restore a missing glass export with the original operation ID"
+        ],
+        "accepted_inputs": [
+          "Structured JSON with explicit mm units, two tiling rectangular pieces, one full-height vertical shared seam, and declared material IDs"
+        ],
+        "outputs": [
+          "JSON state, validation, and operation receipts",
+          "SVG in millimeters with piece and material IDs",
+          "DXF in millimeters with piece and material IDs"
+        ],
+        "choose_other_route_when": [
+          "Native PDF or generic SVG/DXF input",
+          "Implicit units, curves, holes, voids, or layouts outside the two-rectangle profile",
+          "New material registration, stock nesting, or cutting allowances",
+          "Physical fabrication or safety verification"
+        ],
+        "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
+      }
+    }
+  ],
+  "optional_skill": "skills/stained-glass-panels/SKILL.md"
+}
