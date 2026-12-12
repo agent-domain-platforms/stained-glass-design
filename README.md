@@ -1,8 +1,8 @@
 # Stained-glass panel geometry, material area and SVG/DXF export
 
-Edit a two-piece rectangular stained-glass panel in millimetres. Scale the panel, move its full-height vertical seam, reassign an existing material, and check coverage and material areas before exporting to SVG or DXF.
+Edit a two-piece rectangular stained-glass panel in millimetres. Scale the panel, move its full-height vertical seam, reassign an existing material, and check coverage and material areas before exporting SVG/DXF designs or deriving a separate SVG cut guide with an explicit shared-seam gap.
 
-agent-domain-stained-glass 0.1.0a3 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
+agent-domain-stained-glass 0.1.0a4 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
 
 ## Existing-tool integration example
 
@@ -16,37 +16,38 @@ agent-domain-stained-glass 0.1.0a3 is an experimental alpha. This source distrib
 
 - Move the seam, inspect material area overages, and reassign an existing material on the candidate before validating and committing.
 - Export to SVG and DXF, check delivery status, and retry the original export operation to recover a missing or altered file.
+- Derive an SVG shared-seam cut guide from the committed design, verify the requested gap, and recover its immutable receipt and file.
 
-The [CLI reference and worked examples](packages/stained-glass/README.md) show how to pass state, validation, artifact and operation references between commands. The [capability contract](packages/stained-glass/capability.json) defines the exact request and response fields. The [platform overview](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/1f7bba9144adb5e41258e6be2a3da390a6bb956a/docs/platforms/stained-glass.md) describes release verification.
+The [CLI reference and worked examples](packages/stained-glass/README.md) show how to pass state, validation, artifact and operation references between commands. The [capability contract](packages/stained-glass/capability.json) defines the exact request and response fields. The [platform overview](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5048ebf195ebd95cb10a65c9ea8b3ff9e309d1bb/docs/platforms/stained-glass.md) describes release verification.
 
 ### Profile limits
 
 - Native PDF or generic SVG/DXF input
 - Implicit units, curves, holes, voids, or layouts outside the two-rectangle profile
-- New material registration, stock nesting, or cutting allowances
+- New material registration, stock nesting, process-specific gap recommendations, or DXF cut guides
 - Physical fabrication or safety verification
 
 ## Install a verified release
 
-Use Python 3.11 or newer with the geometry and DXF dependencies.
+Use Python 3.11 or newer with the geometry and DXF dependencies. The bundled optional Skill remains pinned to alpha3; use the glass0.1.0a4 archive above for export-cut-guide.
 
-Download the wheel or npm archive and compare its SHA-256 against the [published checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS) and [release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json). Run these commands in an activated virtual environment. Adjust the archive path to match its download location.
+Download the wheel or npm archive and compare its SHA-256 against the [published checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/SHA256SUMS) and [release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/release-manifest.json). Run these commands in an activated virtual environment. Adjust the archive path to match its download location.
 
 ```sh
-python -m pip install ./agent_domain_stained_glass-0.1.0a3-py3-none-any.whl
+python -m pip install ./agent_domain_stained_glass-0.1.0a4-py3-none-any.whl
 adp-stained-glass capabilities
 ```
 
 | Archive | SHA-256 |
 | --- | --- |
-| [agent_domain_stained_glass-0.1.0a3-py3-none-any.whl](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_stained_glass-0.1.0a3-py3-none-any.whl) | `0f40cf18b8ad4cbfb23ef98e793c1a9499dba61955502fc02609b74d37daaa73` |
-| [agent_domain_stained_glass-0.1.0a3.tar.gz](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_stained_glass-0.1.0a3.tar.gz) | `f8e897af2cb7533dfbe6c70eaab3667c4a6537921d9547b49699ab721b2ca187` |
+| [agent_domain_stained_glass-0.1.0a4-py3-none-any.whl](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/agent_domain_stained_glass-0.1.0a4-py3-none-any.whl) | `6301d84664eb999dc47c11d0fb87de25cc53589044f175f6d89f5f20866fa0f0` |
+| [agent_domain_stained_glass-0.1.0a4.tar.gz](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/agent_domain_stained_glass-0.1.0a4.tar.gz) | `79e354616bca778c0f9024cba9121ba342e3acd0ceba69ea75241f81507adf19` |
 
-[Canonical release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3)
+[Canonical release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.5)
 
 ## Test this checkout
 
-Use Python 3.11 or newer with the geometry and DXF dependencies.
+Use Python 3.11 or newer with the geometry and DXF dependencies. The bundled optional Skill remains pinned to alpha3; use the glass0.1.0a4 archive above for export-cut-guide.
 
 ```sh
 cd packages/stained-glass
