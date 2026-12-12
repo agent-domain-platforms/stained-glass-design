@@ -7,8 +7,8 @@
     "path": "packages/stained-glass"
   },
   "skill": {
-    "tag": "skills-v0.1.0",
-    "commit": "026b0847252082622b36f1b39b4092cc54f06636",
+    "tag": "skills-v0.1.1",
+    "commit": "ecec5faf74ed77b515f9fdfbeb12cc7b874fff85",
     "path": "skills/stained-glass-panels"
   },
   "catalog": {
@@ -18,7 +18,7 @@
   },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "3bd2126bf69037fe23ba40af00ce1541b0a4885d856db709d75da7b55a972475"
+    "sha256": "a13f5b1446d78034758f70e7b1e24c5b06aa0a98e21a096833eeff8365059767"
   },
   "files": {
     ".gitattributes": {
@@ -37,7 +37,7 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "aec7b0cf9a91a67928c814e4768940ff434b56e8c8913c63ba69f1597bd9b181"
+      "sha256": "7c8c210a72941b89edf9f98347988e3a1610fcf57ad9211b169a34dbce20c0c7"
     },
     "capabilities.json": {
       "sha256": "56794e3482c3e74f5c0fbbc924940d4acce2a542942256087bc50004ab67f264"
@@ -143,9 +143,9 @@
       "sha256": "23839a9d46a45cc5e44501d76f2b185b878591c03b37196056e09d43e3198a7a"
     },
     "skills/stained-glass-panels/SKILL.md": {
-      "source_commit": "026b0847252082622b36f1b39b4092cc54f06636",
+      "source_commit": "ecec5faf74ed77b515f9fdfbeb12cc7b874fff85",
       "source_path": "skills/stained-glass-panels/SKILL.md",
-      "sha256": "816f9087123ec27b2b10254b18fb31daa9605d0a0ed5630b99e27ace49363d94"
+      "sha256": "b0645a28d722bd426a156c0305b26d28b387c6f92dc990a0a44dfafe07aa47e5"
     }
   }
 }

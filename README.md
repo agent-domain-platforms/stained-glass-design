@@ -29,7 +29,7 @@ The [CLI reference and worked examples](packages/stained-glass/README.md) show h
 
 ## Install a verified release
 
-Use Python 3.11 or newer with the geometry and DXF dependencies. The bundled optional Skill remains pinned to alpha3; use the glass0.1.0a4 archive above for export-cut-guide.
+Use Python 3.11 or newer with the geometry and DXF dependencies. The bundled optional skills-v0.1.1 guide selects the same glass0.1.0a4 archive and describes export-cut-guide.
 
 Download the wheel or npm archive and compare its SHA-256 against the [published checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/SHA256SUMS) and [release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/release-manifest.json). Run these commands in an activated virtual environment. Adjust the archive path to match its download location.
 
@@ -47,7 +47,7 @@ adp-stained-glass capabilities
 
 ## Test this checkout
 
-Use Python 3.11 or newer with the geometry and DXF dependencies. The bundled optional Skill remains pinned to alpha3; use the glass0.1.0a4 archive above for export-cut-guide.
+Use Python 3.11 or newer with the geometry and DXF dependencies. The bundled optional skills-v0.1.1 guide selects the same glass0.1.0a4 archive and describes export-cut-guide.
 
 ```sh
 cd packages/stained-glass
