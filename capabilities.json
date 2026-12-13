@@ -95,5 +95,51 @@
       }
     }
   ],
-  "optional_skill": "skills/stained-glass-panels/SKILL.md"
+  "optional_skill": "skills/stained-glass-panels/SKILL.md",
+  "worked_example": {
+    "question": "Can I split a piece without changing glass quantities?",
+    "before": "Two rectangles total 6,000 mm²",
+    "after": "Three pieces of 1,500, 2,100 and 2,400 mm² keep both material totals",
+    "input_kind": "synthetic",
+    "runner": "Python 3.12",
+    "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
+    "plan_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "stained-glass",
+      "--plan"
+    ],
+    "run_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "stained-glass",
+      "--out",
+      "trial-stained-glass"
+    ],
+    "verify_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "stained-glass",
+      "--verify",
+      "trial-stained-glass"
+    ],
+    "verify_sample_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "stained-glass",
+      "--verify",
+      "examples/verified/stained-glass/sample"
+    ],
+    "guide": "examples/verified/stained-glass/README.md",
+    "receipt": "examples/verified/stained-glass/sample/workflow-result.json",
+    "artifacts": [
+      "examples/verified/stained-glass/sample/panel.svg",
+      "examples/verified/stained-glass/sample/panel.dxf"
+    ],
+    "sha256": {
+      "examples/verified/stained-glass/sample/panel.svg": "efe96a2c0c98fadc46f61485818656b03e432081f3b5526f589c4fdc574ad097",
+      "examples/verified/stained-glass/sample/panel.dxf": "bcef2e0f2aa61c403ae0c40be50313fa8a009208bae0c62da35207c410b56fe3",
+      "examples/verified/stained-glass/sample/workflow-result.json": "8e4a61b3d6b37707886b6896d647031714397620a933558e4eb845aa40436b77"
+    }
+  }
 }

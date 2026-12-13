@@ -1,8 +1,36 @@
 # Stained-glass panel geometry, material area and SVG/DXF export
 
+## Can I split a piece without changing glass quantities?
+
+Two rectangles total 6,000 mm². Three pieces of 1,500, 2,100 and 2,400 mm² keep both material totals. This example uses synthetic inputs.
+
+[panel.svg](examples/verified/stained-glass/sample/panel.svg) · [panel.dxf](examples/verified/stained-glass/sample/panel.dxf) · [Check results](examples/verified/stained-glass/sample/workflow-result.json) · [How it works](examples/verified/stained-glass/README.md)
+
 Inspect straight PDF paths for open ends, closed contours and scale discrepancies. Split a rectangular piece vertically and track the resulting three pieces.
 
 agent-domain-stained-glass 0.1.0a5 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
+
+[Input limits and commands](packages/stained-glass/README.md) · [Agent guide](skills/stained-glass-panels/SKILL.md) · [Machine-readable index](capabilities.json)
+
+## Check the example offline
+
+Use Python 3.12 at the root of this checkout. These commands show requirements and compare the bundled files with the saved receipt. They need no package installation.
+
+```sh
+python tools/try_workflow.py stained-glass --plan
+python tools/try_workflow.py stained-glass --verify examples/verified/stained-glass/sample
+```
+
+### Repeat the workflow
+
+Use a fresh output directory. The run downloads and checks the archive, installs dependencies temporarily and writes local files. It uploads nothing.
+
+```sh
+python tools/try_workflow.py stained-glass --out trial-stained-glass
+python tools/try_workflow.py stained-glass --verify trial-stained-glass
+```
+
+If you tried it, you can [report an outcome or a blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
 
 ## Existing-tool integration example
 
@@ -58,7 +86,7 @@ python -m pip install . pytest
 python -m pytest -q
 ```
 
-See the [package README](packages/stained-glass/README.md) for setup and the [domain index](capabilities.json) for machine-readable release information. See the [optional Skill](skills/stained-glass-panels/SKILL.md) for agent guidance.
+See the [package README](packages/stained-glass/README.md) for setup and the [domain index](capabilities.json) for machine-readable release information.
 
 ## Source and contributions
 
