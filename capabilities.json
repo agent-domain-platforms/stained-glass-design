@@ -123,6 +123,13 @@
       "--verify",
       "trial-stained-glass"
     ],
+    "summary_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "stained-glass",
+      "--summary",
+      "trial-stained-glass"
+    ],
     "verify_sample_argv": [
       "python",
       "tools/try_workflow.py",
@@ -130,6 +137,7 @@
       "--verify",
       "examples/verified/stained-glass/sample"
     ],
+    "local_source": null,
     "guide": "examples/verified/stained-glass/README.md",
     "receipt": "examples/verified/stained-glass/sample/workflow-result.json",
     "artifacts": [

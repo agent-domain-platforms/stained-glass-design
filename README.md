@@ -1,10 +1,12 @@
 # Stained-glass panel geometry, material area and SVG/DXF export
 
+Keep piece IDs and material assignments visible across SVG and DXF. The shared-seam workflow takes two adjacent rectangular pieces in millimetres.
+
 ## Can I split a piece without changing glass quantities?
 
 Two rectangles total 6,000 mm². Three pieces of 1,500, 2,100 and 2,400 mm² keep both material totals. This example uses synthetic inputs.
 
-[panel.svg](examples/verified/stained-glass/sample/panel.svg) · [panel.dxf](examples/verified/stained-glass/sample/panel.dxf) · [Check results](examples/verified/stained-glass/sample/workflow-result.json) · [How it works](examples/verified/stained-glass/README.md)
+[panel.svg](examples/verified/stained-glass/sample/panel.svg) · [panel.dxf](examples/verified/stained-glass/sample/panel.dxf) · [How to keep a new seam position after a material limit fails](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.4/examples/decisions/stained-glass) · [Check results](examples/verified/stained-glass/sample/workflow-result.json) · [How it works](examples/verified/stained-glass/README.md)
 
 Inspect straight PDF paths for open ends, closed contours and scale discrepancies. Split a rectangular piece vertically and track the resulting three pieces.
 
@@ -21,16 +23,17 @@ python tools/try_workflow.py stained-glass --plan
 python tools/try_workflow.py stained-glass --verify examples/verified/stained-glass/sample
 ```
 
-### Repeat the workflow
+### Repeat the workflow with the release archive
 
 Use a fresh output directory. The run downloads and checks the archive, installs dependencies temporarily and writes local files. It uploads nothing.
 
 ```sh
 python tools/try_workflow.py stained-glass --out trial-stained-glass
 python tools/try_workflow.py stained-glass --verify trial-stained-glass
+python tools/try_workflow.py stained-glass --summary trial-stained-glass
 ```
 
-If you tried it, you can [report an outcome or a blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
+The summary checks the bundled run locally. It leaves out personal paths and file contents. You can [report an outcome or a blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
 
 ## Existing-tool integration example
 

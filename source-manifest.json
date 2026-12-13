@@ -12,23 +12,23 @@
     "path": "capabilities.json"
   },
   "skill": {
-    "tag": "skills-v0.1.3",
-    "commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+    "tag": "skills-v0.1.4",
+    "commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
     "path": "skills/stained-glass-panels"
   },
   "example": {
-    "tag": "skills-v0.1.3",
-    "commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+    "tag": "skills-v0.1.4",
+    "commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
     "path": "examples/verified/stained-glass",
     "catalog": "site/catalog.json"
   },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "211883aa626c13fb45641ac8b5759a0d3913768032da170b1ebed3cd1a911764"
+    "sha256": "b698dee9f6337c8c8786e7d7035c6d166980779d45d95307fc6d12b3e3a3ac1f"
   },
   "files": {
     ".gitattributes": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": ".gitattributes",
       "sha256": "79fba5133d12b0c2ccfb1142a45c1704fc7724ea024272f5b0a67bb7730965fd"
     },
@@ -43,33 +43,33 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "25e9b69dd4e7aa3bba5dad820398b3845874f5d47d1594efd0ff102c10ebde2c"
+      "sha256": "227848d20297feec20582a0bc78c06a9b85512edefc1f5835a4d564a2d34620a"
     },
     "capabilities.json": {
-      "sha256": "a71ef13fa94b35b8bc7154a4f541fcaade647b0fca0b6f392164050f6170c070"
+      "sha256": "f08252e6335ca5cb7b43290c9db97e874a54e126887e0047664b6bb642763ff1"
     },
     "examples/verified/stained-glass/README.md": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "examples/verified/stained-glass/README.md",
       "sha256": "db5160f68da131c8ae492396197d5c9c75f97e10fae7985d8765d52890b0df65"
     },
     "examples/verified/stained-glass/run.py": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "examples/verified/stained-glass/run.py",
       "sha256": "24d3326cc53e8ae914afc541923662ad340a6393023a1100a4ac662201f0d654"
     },
     "examples/verified/stained-glass/sample/panel.dxf": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "examples/verified/stained-glass/sample/panel.dxf",
       "sha256": "bcef2e0f2aa61c403ae0c40be50313fa8a009208bae0c62da35207c410b56fe3"
     },
     "examples/verified/stained-glass/sample/panel.svg": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "examples/verified/stained-glass/sample/panel.svg",
       "sha256": "efe96a2c0c98fadc46f61485818656b03e432081f3b5526f589c4fdc574ad097"
     },
     "examples/verified/stained-glass/sample/workflow-result.json": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "examples/verified/stained-glass/sample/workflow-result.json",
       "sha256": "8e4a61b3d6b37707886b6896d647031714397620a933558e4eb845aa40436b77"
     },
@@ -189,14 +189,14 @@
       "sha256": "d53711753a5a4c5451296a14804eeab9d260831ac132f4465eb80173e4d5eabe"
     },
     "skills/stained-glass-panels/SKILL.md": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "skills/stained-glass-panels/SKILL.md",
-      "sha256": "96a347dea02efdbb87b208be6464f6f78293ccdb1fdf5a00b70746731c33e002"
+      "sha256": "01adf646f6c9a5a996baa11facfcb9d7ca30b91a69a3d93044ca49bdc409bed7"
     },
     "tools/try_workflow.py": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "tools/try_workflow.py",
-      "sha256": "18b6717241b744dda61e7e64720bec4ee3eac2c5b02a03ba76fe9e6711f0fa96"
+      "sha256": "16feeb3a8241e082d9e58435a8801018b48acac05dcab6a31402b2d811c48caf"
     }
   }
 }
