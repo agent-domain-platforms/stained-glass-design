@@ -14,6 +14,19 @@ agent-domain-stained-glass 0.1.0a5 is an experimental alpha. This source distrib
 
 [Input limits and commands](packages/stained-glass/README.md) · [Agent guide](skills/stained-glass-panels/SKILL.md) · [Machine-readable index](capabilities.json)
 
+## Check your inputs
+
+Use [first-check.json](first-check.json) to compare your files with this version's supported inputs.
+The [online guide](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/#your-files) also links to the release and examples.
+Before opening files, run the version check in the JSON guide. Stop if
+`/result/version` is missing or differs from
+`0.1.0a5`.
+
+For a local trial, start with these synthetic source files. Source digests in the JSON guide cover the
+originals. Use fresh copies and review all conditions before running each command.
+
+- [examples/pdf-preflight.py](packages/stained-glass/examples/pdf-preflight.py) → my-pattern.pdf. With approval, run the Python generator and its built-in check in the installed environment with a fresh directory argument. Copy the resulting straight-vector synthetic-panel.pdf as my-pattern.pdf for inspect-pdf.
+
 ## Check the example offline
 
 Use Python 3.12 at the root of this checkout. These commands show requirements and compare the bundled files with the saved receipt. They need no package installation.

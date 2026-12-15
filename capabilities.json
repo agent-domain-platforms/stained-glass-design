@@ -149,5 +149,19 @@
       "examples/verified/stained-glass/sample/panel.dxf": "bcef2e0f2aa61c403ae0c40be50313fa8a009208bae0c62da35207c410b56fe3",
       "examples/verified/stained-glass/sample/workflow-result.json": "8e4a61b3d6b37707886b6896d647031714397620a933558e4eb845aa40436b77"
     }
+  },
+  "first_check": {
+    "path": "first-check.json",
+    "sha256": "eda35ed0e893e573e54918aa12bf001ea2f0d22ca490b88851d45d2dd6543723",
+    "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/#your-files",
+    "version_check": {
+      "argv": [
+        "adp-stained-glass",
+        "capabilities"
+      ],
+      "json_pointer": "/result/version",
+      "expected": "0.1.0a5",
+      "stop_on_mismatch": true
+    }
   }
 }
