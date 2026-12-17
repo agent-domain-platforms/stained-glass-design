@@ -6,37 +6,37 @@
   "relative_paths_base": "repository-root",
   "repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
   "distribution": {
-    "tag": "v0.1.0-alpha.9",
-    "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9",
-    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
-    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS"
+    "tag": "v0.1.0-alpha.10",
+    "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10",
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS"
   },
   "platforms": [
     {
       "domain": "stained-glass",
       "name": "agent-domain-stained-glass",
-      "version": "0.1.0a5",
+      "version": "0.1.0a6",
       "runtime": "python>=3.11",
       "cli": "adp-stained-glass",
       "capability": "packages/stained-glass/capability.json",
-      "intent": "Inspect straight PDF paths for open ends, closed contours and scale discrepancies. Split a rectangular piece vertically and track the resulting three pieces.",
+      "intent": "Check a stained glass panel in millimetres, split rectangular pieces and verify SVG and DXF exports. Inspect straight paths, open ends and scale in vector PDF patterns.",
       "readme": "packages/stained-glass/README.md",
       "source": "packages/stained-glass",
       "license": "Apache-2.0",
-      "introduction": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/4b6ef1711a040f9af9815b120792714997d471dc/docs/platforms/stained-glass.md",
+      "introduction": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8/docs/platforms/stained-glass.md",
       "release_assets": [
         {
-          "filename": "agent_domain_stained_glass-0.1.0a5-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5-py3-none-any.whl",
-          "sha256": "0fd5d700a181850cebec62444ec64e83c804634e857a3e81f4f08ed0a7f916a6",
-          "size_bytes": 53713
+          "filename": "agent_domain_stained_glass-0.1.0a6-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl",
+          "sha256": "08156f6e22e15cdaaad32702cf4966f021c595860ce6b76b3b84f0b2315af5d9",
+          "size_bytes": 59741
         },
         {
-          "filename": "agent_domain_stained_glass-0.1.0a5.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5.tar.gz",
-          "sha256": "d9a90c05e4fb2dcceddbc8a1e28fdc843924bc9253141e902cce63717003dd44",
-          "size_bytes": 82756
+          "filename": "agent_domain_stained_glass-0.1.0a6.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6.tar.gz",
+          "sha256": "686deb741d36eb779bb7701b58697a74e72c355bb871369be7b6e39215300cd3",
+          "size_bytes": 93860
         }
       ],
       "install_argv": [
@@ -44,7 +44,7 @@
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl"
       ],
       "capability_argv": [
         "adp-stained-glass",
@@ -57,7 +57,7 @@
           "requirement": "python>=3.11"
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/stained-glass/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/stained-glass/capability.json",
       "selection_hints": {
         "task_phrases": [
           "Inspect straight PDF paths for open ends, closed contours and scale discrepancies",
@@ -90,8 +90,8 @@
       "source_distribution": {
         "kind": "monorepo",
         "domain": "stained-glass",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/stained-glass",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/stained-glass",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       }
     }
   ],
@@ -146,13 +146,13 @@
     ],
     "sha256": {
       "examples/verified/stained-glass/sample/panel.svg": "efe96a2c0c98fadc46f61485818656b03e432081f3b5526f589c4fdc574ad097",
-      "examples/verified/stained-glass/sample/panel.dxf": "bcef2e0f2aa61c403ae0c40be50313fa8a009208bae0c62da35207c410b56fe3",
-      "examples/verified/stained-glass/sample/workflow-result.json": "8e4a61b3d6b37707886b6896d647031714397620a933558e4eb845aa40436b77"
+      "examples/verified/stained-glass/sample/panel.dxf": "856d5cd46347eba8e74a9834ed22320324cb0e894b37f4f3e69d9f394ad89731",
+      "examples/verified/stained-glass/sample/workflow-result.json": "1e13c5484df4dfe9ee20745f87d5ff6022dcbea6bac1cb9e7aa1ccbc63f85e8a"
     }
   },
   "first_check": {
     "path": "first-check.json",
-    "sha256": "eda35ed0e893e573e54918aa12bf001ea2f0d22ca490b88851d45d2dd6543723",
+    "sha256": "74da3881f624d3dc5444c61ab39089e629c8c2fffaad90e8eec85a5f9c8ef4f7",
     "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/#your-files",
     "version_check": {
       "argv": [
@@ -160,7 +160,7 @@
         "capabilities"
       ],
       "json_pointer": "/result/version",
-      "expected": "0.1.0a5",
+      "expected": "0.1.0a6",
       "stop_on_mismatch": true
     }
   }

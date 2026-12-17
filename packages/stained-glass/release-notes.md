@@ -1,5 +1,17 @@
 # Stained glass platform 0.1.0a5
 
+## Unreleased three-strip SVG cut guide
+
+- `export-strip-cut-guide` applies a caller-supplied symmetric gap at each seam of a committed three-strip revision. The SVG records both gaps and the cut contours. The receipt reports the independently read areas. See the [three-strip guide example](README.md#export-a-three-strip-svg-cut-guide).
+- The 100 × 60 mm synthetic example leaves 5,760 mm² of guide area with two 2 mm gaps. A collapsed strip returns an error and preserves the committed design and earlier artifacts.
+
+## Unreleased seam-range query
+
+- Check the saved revision and model digests before calculating the range. Malformed or inconsistent revision data returns the JSON error `STORE_INTEGRITY_ERROR`.
+
+- Add `seam-range` for a current committed two-rectangle revision. It reports nominal bounds under caller-supplied material caps and probes a candidate position without changing the project or its material assignments.
+- The synthetic comparison keeps amber at x=70 mm or keeps x=80 mm by reassigning to blue through the existing candidate workflow. Passing candidate validation is required before commit. See the [seam range walkthrough](README.md#compare-a-seam-range-with-material-reassignment).
+
 ## Alpha 5 package changes
 
 - `inspect-pdf` reads straight, painted PDF paths from a selected page and mm region. It reports scale and source geometry, preserves open endpoints, and can compare an identified outline with caller-supplied dimensions. Curve, clipping and unsupported-content diagnostics limit the report. See the [PDF example](README.md#inspect-a-straight-vector-pdf-page-and-region).

@@ -9,10 +9,12 @@ from __future__ import annotations
 import copy
 from contextlib import closing
 import errno
+from fractions import Fraction
 import hashlib
 import json
 import math
 import os
+import shutil
 import sqlite3
 import stat
 from pathlib import Path
@@ -102,6 +104,15 @@ class CLIWorkflowTests(unittest.TestCase):
 
     def move(self, revision, x, operation_id=None):
         return self.cli("move-seam", "--base", revision, "--seam", "seam-1", "--x", x, "--operation-id", operation_id or self.operation("move"))["result"]["candidate"]
+
+    def seam_range(self, revision, caps, target=None, error=None, store=None):
+        args = ["seam-range", "--base", revision, "--seam", "seam-1"]
+        for material, cap in caps.items():
+            args.extend(["--material-max", f"{material}={cap}"])
+        if target is not None:
+            args.extend(["--target-x", target])
+        response = self.cli(*args, error=error, store=store)
+        return response["error"] if error else response["result"]
 
     def validate(self, candidate, maximum=None, operation_id=None):
         args = ["validate", "--candidate", candidate, "--operation-id", operation_id or self.operation("validate")]
@@ -774,6 +785,148 @@ class CLIWorkflowTests(unittest.TestCase):
         self.assert_model(restored, self.expected(seam=80))
         self.assertEqual(self.head(), revision)
 
+    def test_seam_range_compares_keeping_materials_with_keeping_the_target_x(self):
+        base = self.initialize()
+        original = self.cli("inspect", "--ref", base)["result"]
+        self.assertIn("seam-range", original["available_operations"])
+        self.assertIn("seam-range", self.cli("capabilities")["result"]["commands"])
+        original_output = self.cli("export", "--ref", base, "--format", "svg", "--operation-id", "original")
+        path = Path(original_output["result"]["path"])
+        original_bytes = path.read_bytes()
+        db = self.store / "state.sqlite3"
+        original_db = db.read_bytes()
+
+        caps = {"amber": 4200, "blue": 6000}
+        report = self.seam_range(base, caps, 80)
+        self.assertEqual(report["base_revision"], base)
+        self.assertEqual(report["model_hash"], original["model_hash"])
+        self.assertEqual(report["seam"], "seam-1")
+        self.assertEqual(report["current_x_mm"], 60)
+        self.assertEqual(report["target_x_mm"], 80)
+        self.assertEqual(report["material_max_mm2"], caps)
+        self.assertEqual(report["piece_material_ids"], {"left": "amber", "right": "blue"})
+        self.assertEqual(report["nominal_range_mm"], {
+            "minimum": "0", "maximum": "70", "minimum_inclusive": False, "maximum_inclusive": True,
+        })
+        self.assertEqual(report["suggestion"], {
+            "x_mm": 70, "material_areas_mm2": {"amber": 4200, "blue": 1800},
+        })
+        self.assertEqual(self.seam_range(base, dict(reversed(tuple(caps.items()))), 80), report)
+        self.seam_range(base, {"unknown": 4200}, error="UNKNOWN_MATERIAL")
+        self.seam_range(base, caps, "nan", error="INVALID_REQUEST")
+        self.assertEqual(db.read_bytes(), original_db, "A range query must not record an edit or a receipt")
+
+        bad = self.move(base, 80)
+        failed = self.validate(bad, caps)
+        self.assertIs(failed["valid"], False)
+        changed = self.reassign(bad)["result"]
+        self.assertEqual(changed["source_candidate"], bad)
+        blue = self.validate(changed["candidate"], caps)
+        self.assertIs(blue["valid"], True)
+        self.assertEqual(blue["metrics"]["material_areas_mm2"], {"amber": 0, "blue": 6000})
+        expected_blue = self.expected(seam=80)
+        expected_blue["pieces"][0]["material_id"] = "blue"
+        self.assert_model(changed["candidate"], expected_blue)
+        outside = self.move(base, 71)
+        check = self.validate(outside, caps)
+        self.assertIs(check["valid"], False)
+        self.assertEqual(check["violations"], [{
+            "code": "MATERIAL_AREA_LIMIT", "material_id": "amber", "area_mm2": 4260, "maximum_mm2": 4200,
+        }])
+        self.commit(outside, check["validation"], error="VALIDATION_FAILED")
+        self.assertEqual(self.head(), base)
+        self.assert_model(base, self.original)
+        self.assertEqual(path.read_bytes(), original_bytes)
+
+        suggested = self.move(base, report["suggestion"]["x_mm"], operation_id="move-suggested")
+        self.assertEqual(self.move(base, 70, operation_id="move-suggested"), suggested)
+        committed = self.checked_commit(suggested, caps)
+        self.assert_areas(committed, amber=4200, blue=1800)
+        self.assert_exports(committed, self.expected(seam=70))
+        self.seam_range(base, caps, 80, error="STALE_BASE")
+        self.assertEqual(self.cli("status", "--operation-id", "original")["result"]["receipt"], original_output)
+        self.assertEqual(path.read_bytes(), original_bytes)
+
+    def test_seam_range_handles_exact_fractional_bounds_and_non_actionable_ranges(self):
+        base = self.initialize()
+        singleton = self.seam_range(base, {"amber": 4200, "blue": 1800})
+        self.assertEqual(singleton["nominal_range_mm"], {
+            "minimum": "70", "maximum": "70", "minimum_inclusive": True, "maximum_inclusive": True,
+        })
+        self.assertEqual(singleton["suggestion"]["x_mm"], 70)
+        empty = self.seam_range(base, {"amber": 4200, "blue": 1700})
+        self.assertIsNone(empty["nominal_range_mm"])
+        self.assertIsNone(empty["suggestion"])
+        zero = self.seam_range(base, {"amber": 0})
+        self.assertIsNone(zero["nominal_range_mm"], "A seam on the panel edge is outside the domain")
+        too_narrow = self.seam_range(base, {"amber": 1e-8})
+        self.assertEqual(too_narrow["nominal_range_mm"]["maximum"], "1/6000000000")
+        self.assertIsNone(too_narrow["suggestion"], "The nominal range is too narrow for a valid move")
+
+        caps = {"amber": 4250, "blue": 1780}
+        fraction = self.seam_range(base, caps, 70)
+        self.assertEqual(fraction["nominal_range_mm"], {
+            "minimum": "211/3", "maximum": "425/6", "minimum_inclusive": True, "maximum_inclusive": True,
+        })
+        x = fraction["suggestion"]["x_mm"]
+        self.assertLessEqual(Fraction(211, 3), Fraction(str(x)))
+        self.assertLessEqual(Fraction(str(x)), Fraction(425, 6))
+        proposed = self.move(base, x)
+        self.assertIs(self.validate(proposed, caps)["valid"], True)
+
+        shared = self.checked_commit(self.reassign(base)["result"]["candidate"])
+        full = self.seam_range(shared, {"amber": 0, "blue": 6000}, 20)
+        self.assertEqual(full["nominal_range_mm"], {
+            "minimum": "0", "maximum": "100", "minimum_inclusive": False, "maximum_inclusive": False,
+        })
+        self.assertEqual(full["suggestion"], {"x_mm": 20, "material_areas_mm2": {"amber": 0, "blue": 6000}})
+        short = self.seam_range(shared, {"blue": 5900})
+        self.assertIsNone(short["nominal_range_mm"])
+        self.assertIsNone(short["suggestion"])
+        self.assertEqual(self.head(), shared)
+
+    def test_seam_range_rejects_inconsistent_revision_without_mutating_the_store(self):
+        base = self.initialize()
+        caps = {"amber": 3800, "blue": 3300}
+        normal = self.seam_range(base, caps, 55)
+        self.assertEqual(normal["nominal_range_mm"], {
+            "minimum": "45", "maximum": "190/3", "minimum_inclusive": True, "maximum_inclusive": True,
+        })
+        original_db = self.store / "state.sqlite3"
+        original_bytes = original_db.read_bytes()
+        with closing(sqlite3.connect(original_db)) as connection:
+            body_text, = connection.execute("SELECT body FROM records WHERE id=?", (base,)).fetchone()
+        body = json.loads(body_text)
+        reassigned = copy.deepcopy(body)
+        left, right = reassigned["model"]["pieces"]
+        left["material_id"], right["material_id"] = right["material_id"], left["material_id"]
+        changed_model = json.dumps(reassigned)
+        model_bytes = json.dumps(reassigned["model"], ensure_ascii=True, sort_keys=True,
+                                 separators=(",", ":")).encode("ascii")
+        reassigned["model_hash"] = hashlib.sha256(model_bytes).hexdigest()
+
+        cases = {
+            "changed-model": changed_model,
+            "changed-model-and-hash": json.dumps(reassigned),
+            "changed-revision-metadata": json.dumps({**body, "parent_revision": base}),
+            "missing-model": json.dumps({key: value for key, value in body.items() if key != "model"}),
+            "malformed-json": "{",
+        }
+        for name, contents in cases.items():
+            with self.subTest(damage=name):
+                clone = self.directory / name
+                clone.mkdir()
+                db = clone / original_db.name
+                shutil.copyfile(original_db, db)
+                with closing(sqlite3.connect(db)) as connection, connection:
+                    connection.execute("UPDATE records SET body=? WHERE id=?", (contents, base))
+                damaged_bytes = db.read_bytes()
+                error = self.seam_range(base, caps, 55, error="STORE_INTEGRITY_ERROR", store=clone)
+                self.assertEqual(error["details"]["revision"], base)
+                self.assertEqual(db.read_bytes(), damaged_bytes)
+        self.assertEqual(original_db.read_bytes(), original_bytes)
+        self.assertEqual(self.seam_range(base, caps, 55), normal)
+
     def cut_guide(self, revision, gap, operation_id=None, error=None):
         return self.cli("export-cut-guide", "--ref", revision, f"--gap-mm={gap}",
                         "--operation-id", operation_id or self.operation("guide"), error=error)
@@ -992,6 +1145,11 @@ class CLIWorkflowTests(unittest.TestCase):
             connection.execute("PRAGMA user_version = 1")
         self.assertEqual(self.head(), revision)
         self.assertEqual(self.cli("status", "--operation-id", "legacy-init")["result"]["receipt"], receipt)
+        legacy_range = self.seam_range(revision, {"amber": 4200}, 80)
+        self.assertEqual(legacy_range["model_hash"], body["model_hash"])
+        self.assertEqual(legacy_range["suggestion"]["x_mm"], 70)
+        with closing(sqlite3.connect(database)) as connection:
+            self.assertIsNone(connection.execute("SELECT value FROM meta WHERE key='material_ids'").fetchone())
         self.assertEqual(self.cli("export", "--ref", revision, "--format", "svg", "--operation-id", "legacy-export"), old_export)
         self.assertEqual(old_path.read_bytes(), svg)
         self.assertTrue(verify_svg(old_path, self.original)["ok"])
@@ -1074,6 +1232,97 @@ class CLIWorkflowTests(unittest.TestCase):
         return ("split-piece", "--base", revision, "--piece", piece, "--x", x,
                 "--left-id", "child-left", "--right-id", "child-right", "--seam-id", "split-seam", "--operation-id", op)
 
+    def strip_guide(self, revision, gaps, operation_id=None, error=None):
+        flags = [argument for gap in gaps for argument in ("--seam-gap", gap)]
+        return self.cli("export-strip-cut-guide", "--ref", revision, *flags,
+                        "--operation-id", operation_id or self.operation("strip-guide"), error=error)
+
+    def test_strip_cut_guide_exports_verified_seam_gaps_and_replays(self):
+        parent = self.initialize()
+        gaps = ("split-seam=2", "seam-1=2")
+        self.strip_guide(parent, gaps, error="UNSUPPORTED_PROFILE")
+        candidate = self.cli(*self.split_args(parent))["result"]["candidate"]
+        self.strip_guide(candidate, gaps, error="REFERENCE_NOT_FOUND")
+        revision = self.checked_commit(candidate)
+        model = self.cli("inspect")["result"]["model"]
+        self.assertIn("export-strip-cut-guide", self.cli("inspect")["result"]["available_operations"])
+        old_export = self.cli("export", "--ref", revision, "--format", "svg", "--operation-id", "design")
+        design_path = Path(old_export["result"]["path"])
+        design_bytes = design_path.read_bytes()
+        equal = self.strip_guide(revision, gaps, "equal")
+        guide = equal["result"]
+        self.assertEqual(guide["guide_profile"], "three-strip-cut-guide-v1")
+        self.assertEqual(guide["revision"], revision)
+        self.assertEqual(guide["parameters"]["gap_mm_by_seam"], {"seam-1": "2", "split-seam": "2"})
+        self.assertEqual(guide["verification"]["piece_areas_mm2"],
+                         {"child-left": 1440, "child-right": 1980, "right": 2340})
+        self.assertEqual(guide["verification"]["net_area_mm2"], 5760)
+        self.assertEqual(guide["verification"]["gap_mm_by_seam"], {"seam-1": 2, "split-seam": 2})
+        unequal = self.strip_guide(revision, ("split-seam=1.5", "seam-1=2.5"))["result"]
+        self.assertNotEqual(unequal["artifact"], guide["artifact"])
+        self.assertEqual(unequal["verification"]["piece_areas_mm2"],
+                         {"child-left": 1455, "child-right": 1980, "right": 2325})
+        self.assertEqual(unequal["verification"]["net_area_mm2"], 5760)
+        zero = self.strip_guide(revision, ("split-seam=0", "seam-1=0"))["result"]
+        self.assertNotEqual(zero["artifact"], old_export["result"]["artifact"])
+        self.assertEqual(zero["verification"]["net_area_mm2"], 6000)
+        self.assertEqual(self.assert_areas(revision, amber=3600, blue=2400)["piece_areas_mm2"],
+                         {"child-left": 1500, "child-right": 2100, "right": 2400})
+        self.assertEqual(self.cli("inspect")["result"]["model"], model)
+
+        path = Path(guide["path"])
+        original = path.read_bytes()
+        self.assertEqual(hashlib.sha256(original).hexdigest(), guide["sha256"])
+        changed = self.checked_commit(self.reassign(revision, piece="child-right")["result"]["candidate"])
+        self.strip_guide(revision, gaps, error="STALE_REVISION")
+        path.unlink()
+        self.assertEqual(self.strip_guide(revision, ("seam-1=2.0", "split-seam=20e-1"), "equal"), equal)
+        self.assertEqual(path.read_bytes(), original)
+        self.strip_guide(revision, ("split-seam=1", "seam-1=3"), "equal", error="OPERATION_ID_CONFLICT")
+        self.assertEqual(self.head(), changed)
+        self.assertEqual(design_path.read_bytes(), design_bytes)
+
+    def test_strip_cut_guide_refuses_collapsed_or_unreadable_output_without_replacing_prior_artifacts(self):
+        base = self.initialize()
+        split = self.cli(*self.split_args(base, x=58))["result"]["candidate"]
+        revision = self.checked_commit(split)
+        source = self.cli("inspect")["result"]["model"]
+        good = self.strip_guide(revision, ("split-seam=1", "seam-1=1"))["result"]
+        path = Path(good["path"])
+        bytes_before = path.read_bytes()
+        artifacts = self.cli("status")["result"]["artifacts"]
+        for gaps, code in (
+            (("split-seam=2", "seam-1=2"), "INVALID_CUT_GAP"),
+            (("split-seam=3", "seam-1=2"), "INVALID_CUT_GAP"),
+            (("split-seam=1", "seam-1=1e-15"), "CUT_GUIDE_PRECISION"),
+            (("split-seam=1",), "INVALID_CUT_GAP"),
+            (("split-seam=1", "unknown=2"), "INVALID_CUT_GAP"),
+            (("split-seam=1", "split-seam=2"), "INVALID_CUT_GAP"),
+        ):
+            with self.subTest(gaps=gaps):
+                failed = self.strip_guide(revision, gaps, self.operation("reject"), error=code)
+                self.assertNotIn("result", failed)
+        rejected_gaps = ("split-seam=2", "seam-1=2")
+        failed = self.strip_guide(revision, rejected_gaps, "collapse", error="INVALID_CUT_GAP")
+        self.assertEqual(failed["error"]["details"]["piece_id"], "child-right")
+        self.assertEqual(self.strip_guide(revision, rejected_gaps, "collapse", error="INVALID_CUT_GAP"), failed)
+
+        write_svg = io_probe.export_cut_guide_svg
+
+        def wrong_material(size, pieces, provenance, output):
+            altered = copy.deepcopy(pieces)
+            altered[0]["material_id"] = "wrong"
+            return write_svg(size, altered, provenance, output)
+
+        with patch.object(io_probe, "export_cut_guide_svg", side_effect=wrong_material):
+            rejected = Store(self.store).write("export_strip_cut_guide", "bad-serialization", ref=revision,
+                                               gap_mm_by_seam={"split-seam": "0.5", "seam-1": "0.5"})
+        self.assertEqual(rejected["error"]["code"], "OUTPUT_VERIFICATION_FAILED")
+        self.assertEqual(self.head(), revision)
+        self.assertEqual(self.cli("inspect")["result"]["model"], source)
+        self.assertEqual(self.cli("status")["result"]["artifacts"], artifacts)
+        self.assertEqual(path.read_bytes(), bytes_before)
+
     def test_split_piece_commits_verified_three_strip_model_with_lineage_and_replay(self):
         before = self.initialize()
         prior = self.cli("inspect", "--ref", before)["result"]["model"]
@@ -1125,6 +1374,7 @@ class CLIWorkflowTests(unittest.TestCase):
         self.assert_exports(after, expected)
         self.cli(*self.split_args(after, piece="child-left", x=5, op="split-again"), error="UNSUPPORTED_PROFILE")
         self.cut_guide(after, "2", error="UNSUPPORTED_PROFILE")
+        self.seam_range(after, {"amber": 4200}, error="UNSUPPORTED_PROFILE")
         scaled = self.validate(self.scale(after, 2))
         self.assertTrue(scaled["valid"])
         self.assertEqual(scaled["metrics"]["piece_areas_mm2"],

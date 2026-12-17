@@ -1,5 +1,11 @@
 # Stained glass domain platform
 
+The target repository prerelease `v0.1.0-alpha.10` provides the Python package `agent-domain-stained-glass` version `0.1.0a6`. Use these links once the release is published. [Target release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl) · [Source distribution](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6.tar.gz) · [Manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
+
+After installing the candidate, run `adp-stained-glass --version` in its virtual environment. Expect `name` to be `agent-domain-stained-glass` and `version` to be `0.1.0a6`. Confirm the same version in `result.version` from `adp-stained-glass capabilities`.
+
+The Alpha 9 wheel predates `seam-range`. Use an installation whose `capabilities` lists that command for the [seam range example](#compare-a-seam-range-with-material-reassignment).
+
 A local CLI for external agents to inspect a structured glass-pattern model, propose an edit, validate that candidate, commit it, and export checked geometry. It does not establish whether glass can be cut, assembled safely, or manufactured successfully.
 
 The release provides reusable state and stable references rather than a sequence of stateless drawing commands. It runs locally without a model provider, network service, GUI, or account. Its synthetic example is not a maker's production pattern.
@@ -31,12 +37,12 @@ Python `0.1.0a5` adds a read-only straight-vector PDF report and an experimental
 
 ## Install and inspect capabilities
 
-Use Python 3.11 or newer. Select the Python `0.1.0a5` wheel from the matching [GitHub release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases). Check its size and SHA-256 against that release's `release-manifest.json` and `SHA256SUMS` before installing. Run these commands from the download directory.
+Use Python 3.11 or newer. For a published download, match the archive's filename, size and package version to the release manifest. Compare its SHA-256 with both the manifest and `SHA256SUMS`. Stop before installing if any value differs. Run these commands from the directory containing the candidate wheel.
 
 ```sh
 python -m venv .venv
 # Activate .venv/bin/activate on POSIX, or .venv\Scripts\Activate.ps1 in PowerShell.
-python -m pip install ./agent_domain_stained_glass-0.1.0a5-py3-none-any.whl
+python -m pip install ./agent_domain_stained_glass-0.1.0a6-py3-none-any.whl
 adp-stained-glass --version
 adp-stained-glass capabilities
 ```
@@ -52,6 +58,7 @@ init --model FILE --operation-id ID
 inspect [--ref REV_OR_CAND]
 scale --base REV --factor FLOAT --operation-id ID
 move-seam --base REV --seam ID --x FLOAT --operation-id ID
+seam-range --base REV --seam ID --material-max MATERIAL=AREA [--material-max MATERIAL=AREA ...] [--target-x FLOAT]
 split-piece --base REV --piece ID --x FLOAT --left-id ID --right-id ID --seam-id ID --operation-id ID
 reassign-material --base REV_OR_CAND --piece ID --material ID --operation-id ID
 validate --candidate ID [--material-max MATERIAL=AREA] --operation-id ID
@@ -59,6 +66,7 @@ commit --candidate ID --validation ID --operation-id ID
 area --ref REV
 export --ref REV --format svg|dxf --operation-id ID
 export-cut-guide --ref REV --gap-mm G --operation-id ID
+export-strip-cut-guide --ref REV --seam-gap SEAM=MM --seam-gap SEAM=MM --operation-id ID
 status [--operation-id ID]
 ```
 
@@ -149,6 +157,38 @@ for fmt in ("svg", "dxf"):
 
 The public [material recovery task](examples/material-recovery-task.md) contains the synthetic maker request and acceptance constraints without CLI commands, a prescribed order, or a suggested solution. It is a separate consumer task fixture; the walkthrough above is documentation, not a blinded agent evaluation. This README does not claim a new agent evaluation or fabrication result.
 
+## Compare a seam range with material reassignment
+
+`seam-range` reads the current committed two-rectangle revision and the seam ID. Supply at least one material cap in mm². An omitted cap leaves that material unrestricted. The query preserves the base's material assignments and takes an optional preferred x in mm strictly inside the panel. The default preference is the current seam. A historical base returns `STALE_BASE`. The query creates no candidate, validation receipt, or artifact and can be repeated without an operation ID.
+
+Before calculation, the query checks that the revision ID matches the hash of the saved revision and that its model hash matches the saved model. Malformed revision JSON, missing model data or inconsistent hashes return `STORE_INTEGRITY_ERROR` and a nonzero exit. Use an intact copy of the project store if this occurs.
+
+`result.nominal_range_mm` gives exact rational bounds as strings, using the decimal representations of the parsed inputs. An endpoint may be a fraction such as `211/3`. Read the accompanying inclusion flags. The panel edges are excluded because each rectangle needs positive width. If both pieces use one material, that material's area is constant across the range. A null range means the nominal constraints are infeasible.
+
+`result.suggestion` contains a usable numeric `x_mm` when a probe within the interval passes the existing move and model checks. Probes try the target clamped to the interval, neighboring floating-point positions and the midpoint. A nonempty nominal interval can still yield a null suggestion, for example when the remaining width is too small for the editor. The nominal bounds exclude the point validator's numerical area tolerance. Treat the suggestion as a proposed position and validate the actual candidate with the same caps.
+
+With the same synthetic 100 × 60 mm panel, target x=80 mm and caps of amber 4,200 mm² and blue 6,000 mm², the query returns `(0,70]` mm and suggests x=70 mm. That move keeps both material assignments and uses 4,200 mm² of amber and 1,800 mm² of blue. The point x=71 mm uses 4,260 mm² of amber and fails. If keeping x=80 mm is required and reassignment is permitted, the previous workflow keeps the seam and uses 6,000 mm² of blue.
+
+```python
+store = "runtime-state/demo-seam-range"
+base = call(store, "init", "--model", "examples/two-rectangles.json",
+            "--operation-id", "range-init")["revision"]
+caps = ["--material-max", "amber=4200", "--material-max", "blue=6000"]
+report = call(store, "seam-range", "--base", base, "--seam", "seam-1", "--target-x", "80", *caps)
+suggestion = report["suggestion"]
+if suggestion is None:
+    raise ValueError(report["nominal_range_mm"])
+candidate = call(store, "move-seam", "--base", report["base_revision"], "--seam", report["seam"],
+                 "--x", str(suggestion["x_mm"]), "--operation-id", "range-move")["candidate"]
+passed = call(store, "validate", "--candidate", candidate, *caps, "--operation-id", "range-check")
+if not passed["valid"]:
+    raise ValueError(passed["violations"])
+revision = call(store, "commit", "--candidate", candidate, "--validation", passed["validation"],
+                "--operation-id", "range-commit")["revision"]
+```
+
+These are projected design areas for one vertical seam. The query does not assess whether pieces fit on a stock sheet or can be fabricated.
+
 ## Export a shared-seam cut guide
 
 Use version `0.1.0a4` or an installation whose `capabilities` lists `export-cut-guide`. Earlier `0.1.0a3` archives predate the command. Start with a current committed two-rectangle revision and provide a finite decimal total gap `G` in mm. The guide deducts `G/2` from each facing edge. With panel width `W` and seam at `s`, the valid range is `0 ≤ G < 2 × min(s, W−s)`. The gap is required. Explicit zero produces a separate guide and its two outlines coincide along the original seam. An input whose requested offset or remaining width vanishes at binary64 coordinate precision returns `CUT_GUIDE_PRECISION`. Use `INVALID_CUT_GAP` details to identify a geometric range error.
@@ -169,7 +209,7 @@ The guide uses the same durable delivery contract as the design export. For exam
 
 `inspect-pdf` reads a local PDF without a project store. Select a one-based page and give the region in millimeters from the bottom-left of its MediaBox, after applying the caller's scale factor. The default factor is 1. The report includes the PDF user-unit conversion, document digest, path coordinates and their source operation indexes. These are the PDF's document coordinates. Printer output requires separate measurement.
 
-Run the [synthetic example](examples/pdf-preflight.py) from a source checkout or unpacked source distribution with `0.1.0a5` installed. Use a fresh directory.
+Run the [synthetic example](examples/pdf-preflight.py) from a source checkout or unpacked source distribution with `0.1.0a6` installed. Use a fresh directory.
 
 ```sh
 python examples/pdf-preflight.py glass-pdf-example
@@ -190,7 +230,21 @@ python examples/split-piece.py glass-split-example
 
 The example calls `split-piece` on the 100 × 60 mm model at x = 25 mm. The command returns a candidate with the retired parent piece ID, two caller-assigned child IDs, a new seam ID and the inherited material. The original seam's ID and coordinates stay attached to the adjacent child. The example repeats the request with the same operation ID, then validates, commits and exports the candidate. Expected piece areas are 1,500, 2,100 and 2,400 mm² with a total of 6,000 mm². A boundary or outside cut is rejected. Both child IDs must be new and distinct and the seam ID must be new within the seam list.
 
-The committed `three-vertical-rectangles-mm-v1` profile supports area reporting, checked design SVG/DXF export, scale and material reassignment. Use `inspect` on the revision and its candidate for lineage. Direct three-strip initialization, further splitting, merging, seam movement and cut-guide output for this profile are outside the experiment. The historical two-rectangle revision and artifacts remain available according to their existing freshness and replay rules.
+The committed `three-vertical-rectangles-mm-v1` profile supports area reporting, checked design SVG/DXF export, scale and material reassignment. Use `inspect` on the revision and its candidate for lineage. Direct three-strip initialization, further splitting, merging and seam movement are outside the experiment. Historical revisions and artifacts follow the existing freshness and replay rules.
+
+## Export a three-strip SVG cut guide
+
+Use a local build whose `capabilities` lists `export-strip-cut-guide`. From a current committed three-strip mm revision, pass exactly one finite nonnegative total gap for each seam returned by `inspect`. Each facing edge moves inward by half that seam's gap. Use an explicit zero to leave a seam's edges in place. The guide preserves the source revision and ordinary SVG/DXF design outputs.
+
+For the [split example](examples/split-piece.py) with the two seam IDs `seam-split` and `seam-1`, substitute the committed revision for `REV` and use its store.
+
+```sh
+adp-stained-glass --store glass-split-example export-strip-cut-guide --ref REV --seam-gap seam-split=2 --seam-gap seam-1=2 --operation-id two-gap-guide
+```
+
+The 100 × 60 mm source has seams at x=25 and x=60 mm. With two total gaps of 2 mm, the guide's facing edges run at 24/26 mm and 59/61 mm. The three paths cover 5,760 mm². The design area remains 6,000 mm². The SVG and receipt record `three-strip-cut-guide-v1`, the source revision and model hash, both seams, and the per-seam gaps. The `verification` result reports both measured gaps, piece areas and the total area.
+
+Missing, duplicate or unknown seam IDs and gaps that leave a piece with zero or negative width return `INVALID_CUT_GAP`. Widths or positive offsets that disappear at binary64 precision return `CUT_GUIDE_PRECISION`. A new request uses the current revision. Replaying the same operation ID and equivalent arguments restores its verified bytes. Flag order and equivalent decimal spellings are interchangeable.
 
 ## State, retries, and stale results
 
@@ -221,7 +275,7 @@ Status observes the file without changing it. It checks after the database trans
 - Edits: positive uniform scale, relocation of the single shared vertical seam between exactly two axis-aligned rectangles with matching full side extents, and reassignment of one piece to a registered material. Reassignment preserves geometry and IDs and can extend a candidate while its committed parent is current. Other seam topology or orientation, new material registration, and generic candidate chaining are unsupported.
 - Validation: the declared geometry, panel coverage, overlap, shared-boundary consistency, and optional per-material area maxima. No silent repair, inferred physical units, curve flattening, or physical cutting approval.
 - Output: explicit-mm SVG straight closed paths, or millimeter DXF straight polylines, with the package's piece/material/seam metadata. A separate reader compares exported coordinates, dimensions, areas and declared metadata against the model. This is a serialization check, not compatibility certification for every CAD/CAM application.
-- Cut-guide output covers only SVG outlines for the one vertical shared seam within the two-rectangle profile. Its independent reader checks exact document coordinates, dimensions, the gap and areas against the request and original model. DXF cut guides, asymmetric deductions and application-specific interpretation remain outside this profile.
+- SVG cut guides cover one seam in a two-rectangle revision or both seams in a committed three-strip revision. The independent reader checks document coordinates, dimensions, gaps and areas against the request and original model. DXF cut guides, asymmetric deductions and fabrication require separate tooling.
 - Exported labels are model semantics. Process instructions, fabrication tolerances, glass strength, kerf, foil allowance, stock nesting, costs, physical cutting results and material provenance are outside this scope. Material names in the example are synthetic labels.
 - The persistent material registry and receipt history belong to the local store. A geometry export is not a complete portable copy of that store; an unassigned material may have no piece label in the exported geometry.
 - Storage is local. Stable references and retry receipts support agent composition; they do not provide distributed collaboration, automatic conflict merging, a general plugin runtime, or an agent benchmark result.
@@ -241,5 +295,7 @@ Build using the same activated package-local `.venv`, so no global tools are ins
 python -m pip install build
 python -m build
 ```
+
+The local candidate artifacts are `dist/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl` and `dist/agent_domain_stained_glass-0.1.0a6.tar.gz`.
 
 These commands produce local build artifacts; they do not publish a package. Original release code, documentation and the synthetic fixture use Apache-2.0. Dependency licenses and local code provenance are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
