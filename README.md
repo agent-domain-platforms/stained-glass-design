@@ -6,7 +6,7 @@ Keep piece IDs and material assignments visible across SVG and DXF. The shared-s
 
 Two rectangles total 6,000 mm². Three pieces of 1,500, 2,100 and 2,400 mm² keep both material totals. This example uses synthetic inputs.
 
-[panel.svg](examples/verified/stained-glass/sample/panel.svg) · [panel.dxf](examples/verified/stained-glass/sample/panel.dxf) · [How to keep a new seam position after a material limit fails](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.5/examples/decisions/stained-glass) · [Check results](examples/verified/stained-glass/sample/workflow-result.json) · [How it works](examples/verified/stained-glass/README.md)
+[panel.svg](examples/verified/stained-glass/sample/panel.svg) · [panel.dxf](examples/verified/stained-glass/sample/panel.dxf) · [How to keep a new seam position after a material limit fails](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.6/examples/decisions/stained-glass) · [Check results](examples/verified/stained-glass/sample/workflow-result.json) · [How it works](examples/verified/stained-glass/README.md)
 
 Inspect straight PDF paths for open ends, closed contours and scale discrepancies. Split a rectangular piece vertically and track the resulting three pieces.
 

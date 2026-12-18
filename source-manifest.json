@@ -12,23 +12,23 @@
     "path": "capabilities.json"
   },
   "skill": {
-    "tag": "skills-v0.1.5",
-    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+    "tag": "skills-v0.1.6",
+    "commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
     "path": "skills/stained-glass-panels"
   },
   "example": {
-    "tag": "skills-v0.1.5",
-    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+    "tag": "skills-v0.1.6",
+    "commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
     "path": "examples/verified/stained-glass",
     "catalog": "site/catalog.json"
   },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "ab0376f0b6fd201f2b2c97d13c8b1ea4f6aa0b6a6148ec505e0f6918ae59e13a"
+    "sha256": "ea7b17c242c2e42e977db98beadefb37eacf4530d0388eb5affb2992509b37fc"
   },
   "files": {
     ".gitattributes": {
-      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
       "source_path": ".gitattributes",
       "sha256": "79fba5133d12b0c2ccfb1142a45c1704fc7724ea024272f5b0a67bb7730965fd"
     },
@@ -43,33 +43,33 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "54d02a219be720bb5306eccef57b0e682bc44cd6a833f0ea2f9f5aa35f6594e8"
+      "sha256": "72f5534a06b49589f1638863340e814b69dbc498ac3ced5b0b819f8c94260a88"
     },
     "capabilities.json": {
       "sha256": "a345ededd197ea62cf91a2a7310e02a5146b82e28a30be7fc2fd76fd55da618c"
     },
     "examples/verified/stained-glass/README.md": {
-      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
       "source_path": "examples/verified/stained-glass/README.md",
       "sha256": "db5160f68da131c8ae492396197d5c9c75f97e10fae7985d8765d52890b0df65"
     },
     "examples/verified/stained-glass/run.py": {
-      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
       "source_path": "examples/verified/stained-glass/run.py",
       "sha256": "24d3326cc53e8ae914afc541923662ad340a6393023a1100a4ac662201f0d654"
     },
     "examples/verified/stained-glass/sample/panel.dxf": {
-      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
       "source_path": "examples/verified/stained-glass/sample/panel.dxf",
       "sha256": "856d5cd46347eba8e74a9834ed22320324cb0e894b37f4f3e69d9f394ad89731"
     },
     "examples/verified/stained-glass/sample/panel.svg": {
-      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
       "source_path": "examples/verified/stained-glass/sample/panel.svg",
       "sha256": "efe96a2c0c98fadc46f61485818656b03e432081f3b5526f589c4fdc574ad097"
     },
     "examples/verified/stained-glass/sample/workflow-result.json": {
-      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
       "source_path": "examples/verified/stained-glass/sample/workflow-result.json",
       "sha256": "1e13c5484df4dfe9ee20745f87d5ff6022dcbea6bac1cb9e7aa1ccbc63f85e8a"
     },
@@ -197,12 +197,12 @@
       "sha256": "8efc2b0257299e23adebdab703aa4564eab5775de0366054f70761d59d012137"
     },
     "skills/stained-glass-panels/SKILL.md": {
-      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
       "source_path": "skills/stained-glass-panels/SKILL.md",
-      "sha256": "93ba4492aaa03a7b1a1a8bad00744578bd442ee59e5e568b292b04778dbb8a9f"
+      "sha256": "be8b4bde8a9e6a0505fc49f95dc9be4171df7571b126136ac33cc4421998f83d"
     },
     "tools/try_workflow.py": {
-      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
       "source_path": "tools/try_workflow.py",
       "sha256": "16feeb3a8241e082d9e58435a8801018b48acac05dcab6a31402b2d811c48caf"
     }
