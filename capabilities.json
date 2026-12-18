@@ -152,7 +152,7 @@
   },
   "first_check": {
     "path": "first-check.json",
-    "sha256": "74da3881f624d3dc5444c61ab39089e629c8c2fffaad90e8eec85a5f9c8ef4f7",
+    "sha256": "be314b20cd34f8abc994df44ef16ee84b9839f586b021646cea02ec60eaed68e",
     "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/#your-files",
     "version_check": {
       "argv": [

@@ -24,7 +24,7 @@
   },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "29a20bbaad9a6d4652e40a33fffc1d037ee7625fb1a181d51a95f60a418244c7"
+    "sha256": "ab0376f0b6fd201f2b2c97d13c8b1ea4f6aa0b6a6148ec505e0f6918ae59e13a"
   },
   "files": {
     ".gitattributes": {
@@ -43,10 +43,10 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "33a1abff2aef1fdeb80c3d80d4d25c82a2ca71b5a376661e0f14b41d69b128a6"
+      "sha256": "54d02a219be720bb5306eccef57b0e682bc44cd6a833f0ea2f9f5aa35f6594e8"
     },
     "capabilities.json": {
-      "sha256": "d41c5cc504d8203d196d4aa18c0f438f209c8a534b1f7afef341db46e2ea8aa5"
+      "sha256": "a345ededd197ea62cf91a2a7310e02a5146b82e28a30be7fc2fd76fd55da618c"
     },
     "examples/verified/stained-glass/README.md": {
       "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -74,7 +74,7 @@
       "sha256": "1e13c5484df4dfe9ee20745f87d5ff6022dcbea6bac1cb9e7aa1ccbc63f85e8a"
     },
     "first-check.json": {
-      "sha256": "74da3881f624d3dc5444c61ab39089e629c8c2fffaad90e8eec85a5f9c8ef4f7"
+      "sha256": "be314b20cd34f8abc994df44ef16ee84b9839f586b021646cea02ec60eaed68e"
     },
     "packages/stained-glass/LICENSE": {
       "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -87,9 +87,9 @@
       "sha256": "b31f3da1dfb8bb52dec43eb6ebd83facc0d4bab7ebc0cb9b87edb73fee112e59"
     },
     "packages/stained-glass/README.md": {
-      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+      "source_commit": "19b845fbe2f8b7c17875456193a65ed743322352",
       "source_path": "packages/stained-glass/README.md",
-      "sha256": "51a389962a7d38f9a435ee87c9e5c023103e826c8b4340a2df1d3617526c131f"
+      "sha256": "e651388eb8043903383b343643d899e1e4a40ba571aa9520b606e95e5b4deb39"
     },
     "packages/stained-glass/THIRD_PARTY_NOTICES.md": {
       "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -213,6 +213,6 @@
     "inputs_path": "docs/first-checks/inputs/stained-glass.json",
     "inputs_sha256": "383fed9faefb7c7431653551d516113e93a4ed0b4951bcdc9de30056d1dae000",
     "helper": "tools/first_checks.py",
-    "helper_sha256": "d70318d15e7eb1a247021c5f523ed66a9bad2f7fea0c3d4a1c9fade78718e8e1"
+    "helper_sha256": "e52830b15e0585388f48cd398607f7c9cbe39b1f8298abc29d2573944f44bb3d"
   }
 }
